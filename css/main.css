@@ -1,0 +1,167 @@
+/* 全局：灰雾氛围、低饱和、灯火暖色点缀 */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; min-height: 100dvh; min-height: 100vh; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: clamp(14px, 2.5vw, 18px);
+  color: #e8e6e3;
+  background: #3d3d42;
+  overflow-x: hidden;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 场景层：全屏背景，铺满视口 */
+.scene-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #4a4a52;
+  z-index: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* 内容层：文案与选项固定在底部 */
+.content-layer {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding: 1rem clamp(12px, 4vw, 24px);
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 1920px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+/* 移动端：场景图铺满屏 + 底部内容不溢出 */
+@media (max-width: 768px) {
+  .scene-layer {
+    background-size: cover;
+    background-position: center center;
+  }
+  .content-layer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    max-height: 50vh;
+    max-height: 50dvh;
+    overflow-y: auto;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  .dialogue-bubble {
+    min-height: 2.5em;
+    max-height: 20vh;
+    max-height: 20dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* 对话气泡 */
+.dialogue-bubble {
+  background: rgba(30, 30, 35, 0.88);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  line-height: 1.6;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(200, 180, 140, 0.25);
+  min-height: 4em;
+  transition: opacity 0.25s ease;
+}
+.dialogue-bubble.speaker-旁白 {
+  border-left: 4px solid #8b7355;
+}
+.dialogue-bubble.speaker-林晓 {
+  border-left: 4px solid #6b8c6b;
+}
+.dialogue-bubble.speaker-苏婆婆 {
+  border-left: 4px solid #5c5c7a;
+}
+.dialogue-bubble.speaker-墨先生 {
+  border-left: 4px solid #8b6914;
+}
+
+/* 选项容器 */
+.options-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.options-container.has-options .option-btn {
+  display: inline-flex;
+}
+.option-btn {
+  display: none;
+  padding: 0.6rem 1.2rem;
+  font-size: 1em;
+  font-family: inherit;
+  color: #e8e6e3;
+  background: rgba(60, 58, 54, 0.9);
+  border: 1px solid rgba(200, 180, 140, 0.4);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+.option-btn:hover {
+  background: rgba(80, 78, 74, 0.95);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+.option-btn:active {
+  transform: scale(0.98);
+}
+
+.continue-btn {
+  align-self: flex-start;
+  padding: 0.5rem 1.2rem;
+  font-size: 1em;
+  font-family: inherit;
+  color: #e8e6e3;
+  background: rgba(100, 90, 60, 0.7);
+  border: 1px solid rgba(200, 180, 140, 0.5);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.continue-btn:hover {
+  background: rgba(120, 105, 70, 0.85);
+}
+.continue-btn:active {
+  transform: scale(0.98);
+}
+
+/* 加载错误提示 */
+.error-tip {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 1.5rem 2rem;
+  background: rgba(40, 38, 36, 0.95);
+  border: 1px solid rgba(180, 100, 80, 0.5);
+  border-radius: 12px;
+  color: #e8c0b0;
+  text-align: center;
+  z-index: 100;
+}

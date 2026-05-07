@@ -1,0 +1,9 @@
+.git
+.gitignore
+doc
+.env
+.idea
+.vscode
+*.md
+!README.md
+.dockerignore
